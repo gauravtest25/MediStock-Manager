@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediStock Manager - Dashboard</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <i class="fas fa-hospital-user"></i>
+                <span>MediStock Manager</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>Admin</span>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item active">
+                    <a href="#dashboard" onclick="showPage('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#medicines" onclick="showPage('medicines')">
+                        <i class="fas fa-pills"></i>
+                        <span>Medicines</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#stock" onclick="showPage('stock')">
+                        <i class="fas fa-boxes"></i>
+                        <span>Stock Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#billing" onclick="showPage('billing')">
+                        <i class="fas fa-cash-register"></i>
+                        <span>Billing</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#customers" onclick="showPage('customers')">
+                        <i class="fas fa-users"></i>
+                        <span>Customers</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#suppliers" onclick="showPage('suppliers')">
+                        <i class="fas fa-truck"></i>
+                        <span>Suppliers</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active">
+            <div class="page-header">
+                <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+                <p>Welcome to MediStock Manager Admin Panel</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon medicines">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalMedicines">0</h3>
+                        <p>Total Medicines</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stock">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="lowStock">0</h3>
+                        <p>Low Stock Alerts</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon expired">
+                        <i class="fas fa-calendar-times"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="expiredMedicines">0</h3>
+                        <p>Expired Medicines</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon customers">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalCustomers">0</h3>
+                        <p>Total Customers</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-cards">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h3>
+                    <div id="lowStockList" class="alert-list">
+                        <p class="no-data">No low stock items</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-calendar-times"></i> Expired Medicines</h3>
+                    <div id="expiredList" class="alert-list">
+                        <p class="no-data">No expired medicines</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Medicine Management Page -->
+        <div id="medicines-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-pills"></i> Medicine Management</h1>
+                <button class="btn btn-primary" onclick="openMedicineModal()">
+                    <i class="fas fa-plus"></i> Add Medicine
+                </button>
+            </div>
+
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="medicineSearch" placeholder="Search medicines..." oninput="searchMedicines()">
+                </div>
+                <div class="filter-group">
+                    <select id="categoryFilter" onchange="filterMedicines()">
+                        <option value="">All Categories</option>
+                        <option value="Tablet">Tablet</option>
+                        <option value="Capsule">Capsule</option>
+                        <option value="Syrup">Syrup</option>
+                        <option value="Injection">Injection</option>
+                        <option value="Ointment">Ointment</option>
+                        <option value="Drop">Drop</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="medicinesTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Manufacturer</th>
+                            <th>Price (₹)</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="medicinesTableBody">
+                        <tr class="no-data">
+                            <td colspan="8">No medicines found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Other pages will be loaded dynamically -->
+        <div id="stock-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-boxes"></i> Stock Management</h1>
+            </div>
+            <div class="coming-soon">Stock management content will be loaded here</div>
+        </div>
+
+        <div id="billing-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-cash-register"></i> Billing System</h1>
+            </div>
+            <div class="coming-soon">Billing system content will be loaded here</div>
+        </div>
+
+        <div id="customers-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-users"></i> Customer Management</h1>
+            </div>
+            <div class="coming-soon">Customer management content will be loaded here</div>
+        </div>
+
+        <div id="suppliers-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-truck"></i> Supplier Management</h1>
+            </div>
+            <div class="coming-soon">Supplier management content will be loaded here</div>
+        </div>
+    </main>
+
+    <!-- Medicine Modal -->
+    <div id="medicineModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="medicineModalTitle">Add Medicine</h3>
+                <button class="close-btn" onclick="closeMedicineModal()">&times;</button>
+            </div>
+            <form id="medicineForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="medicineName">Medicine Name *</label>
+                        <input type="text" id="medicineName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="medicineCategory">Category *</label>
+                        <select id="medicineCategory" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Tablet">Tablet</option>
+                            <option value="Capsule">Capsule</option>
+                            <option value="Syrup">Syrup</option>
+                            <option value="Injection">Injection</option>
+                            <option value="Ointment">Ointment</option>
+                            <option value="Drop">Drop</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="medicineManufacturer">Manufacturer *</label>
+                        <input type="text" id="medicineManufacturer" name="manufacturer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="medicinePrice">Price (₹) *</label>
+                        <input type="number" id="medicinePrice" name="price" step="0.01" min="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="medicineQuantity">Quantity *</label>
+                        <input type="number" id="medicineQuantity" name="quantity" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="medicineExpiry">Expiry Date *</label>
+                        <input type="date" id="medicineExpiry" name="expiry" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeMedicineModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Medicine</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/medicines.js"></script>
+    <script src="js/stock.js"></script>
+    <script src="js/billing.js"></script>
+    <script src="js/customers-suppliers.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
